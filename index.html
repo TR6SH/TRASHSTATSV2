@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090a10">
+<meta name="description" content="TRASHSTATS — ton univers de statistiques musicales.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>TRASHSTATS V2</title>
+<style>
+:root{--bg:#090a10;--panel:#12141e;--panel2:#191c29;--line:#282c3d;--text:#f4f5fb;--muted:#9298ad;--red:#ff3157;--blue:#477cff;--cyan:#50c9ff;--green:#4bd69a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -10%,#1d2140 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1100px;margin:auto;padding:20px 18px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{font-weight:950;letter-spacing:1.6px;font-size:23px}.brand span{color:var(--red)}.version{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:4px 7px;border-radius:20px;margin-left:7px}
+.profile{background:var(--panel);border:1px solid var(--line);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;color:var(--cyan)}
+.hero{padding:24px;border:1px solid #34354c;border-radius:22px;background:linear-gradient(120deg,rgba(255,49,87,.16),rgba(71,124,255,.16)),var(--panel);margin-bottom:18px}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font-size:clamp(25px,6vw,38px);line-height:1.08;margin:8px 0}.hero p{color:var(--muted);margin:0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:25px 0 12px}.section-head h2{font-size:18px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}.stat .value{font-size:26px;font-weight:850;margin:5px 0}.stat .label{font-size:12px;color:var(--muted)}.accent-red{color:var(--red)}.accent-blue{color:var(--cyan)}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(100deg,var(--red),#e93f7d);color:white;font-weight:800}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.btn.blue{background:linear-gradient(100deg,#386cff,#26a9e8)}.btn.danger{background:#3a1822;color:#ff8da2;border:1px solid #713044}
+.nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:rgba(12,13,21,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 4px calc(8px + env(safe-area-inset-bottom));}.nav-inner{width:min(700px,100%);display:flex;justify-content:space-around}.nav button{background:none;border:0;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 9px}.nav button b{font-size:18px;font-weight:500}.nav button.active{color:var(--red)}
+.page{display:none}.page.active{display:block}.list{display:flex;flex-direction:column;gap:9px}.item{display:flex;align-items:center;gap:12px;padding:11px;background:var(--panel);border:1px solid var(--line);border-radius:14px}.cover{width:48px;height:48px;border-radius:10px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#f43c62,#315bca);font-weight:900}.item-main{min-width:0;flex:1}.item-title{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item-sub{font-size:12px;color:var(--muted)}.count{font-weight:850;color:var(--cyan);font-size:13px}
+.search{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;color:var(--text);outline:none}.search:focus,input:focus,select:focus{border-color:var(--blue)}.toolbar{display:flex;gap:8px;margin-bottom:12px}.toolbar>*{flex:1}
+.pill{display:inline-block;padding:4px 8px;border-radius:30px;background:#20283d;color:#9bc5ff;font-size:11px}.empty{padding:24px;text-align:center;border:1px dashed var(--line);border-radius:15px;color:var(--muted)}
+.modal{position:fixed;inset:0;background:#000b;z-index:20;display:none;align-items:flex-end;justify-content:center;padding:12px}.modal.open{display:flex}.sheet{width:min(600px,100%);max-height:92vh;overflow:auto;background:#11131d;border:1px solid var(--line);border-radius:22px;padding:20px}.sheet h2{margin:0 0 6px}.field{margin:14px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#0b0d15;color:var(--text)}.result{padding:11px;border:1px solid var(--line);border-radius:12px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}.result button{border:0;border-radius:9px;background:#242a40;color:white;padding:8px 10px}.modal-actions{display:flex;gap:8px;margin-top:18px}.modal-actions button{flex:1}.tabs{display:flex;gap:7px;overflow:auto}.tabs button{white-space:nowrap;background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:8px 12px;border-radius:30px}.tabs button.active{color:white;border-color:var(--red);background:#351722}
+footer{text-align:center;color:#646b80;font-size:11px;margin:30px 0 8px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}.app{padding-top:30px}.nav{position:sticky;top:0;bottom:auto;border:1px solid var(--line);border-radius:16px;margin:0 auto 20px;width:min(700px,100%)}.nav-inner{width:100%}.app{padding-bottom:30px}.modal{align-items:center}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="brand">TRASH<span>STATS</span><span class="version">V2</span></div><div class="small muted">Your music. Your numbers.</div></div><div class="profile">TS</div></header>
+<nav class="nav"><div class="nav-inner">
+<button class="active" data-page="home"><b>⌂</b>Accueil</button><button data-page="artists"><b>♬</b>Artistes</button><button data-page="albums"><b>▣</b>Albums</button><button data-page="tracks"><b>♫</b>Morceaux</button><button data-page="favorites"><b>♡</b>Favoris</button>
+</div></nav>
+
+<main>
+<section id="home" class="page active">
+<div class="hero"><div class="eyebrow">Music dashboard</div><h1>Tes écoutes,<br><span class="accent-red">tes statistiques.</span></h1><p>Retrouve ton activité musicale au même endroit.</p><div class="actions" style="margin-top:17px"><button class="btn" onclick="openAdd()">＋ Ajouter un scrobble</button><button class="btn secondary" onclick="go('search')">⌕ Rechercher</button></div></div>
+<div class="section-head"><h2>Vue d'ensemble</h2><span class="pill">Toutes périodes</span></div>
+<div class="stats" id="stats"></div>
+<div class="section-head"><h2>Top artistes</h2><span class="small muted">Par écoutes</span></div><div class="list" id="topArtists"></div>
+<div class="section-head"><h2>Dernières écoutes</h2><button class="btn secondary" onclick="go('history')">Tout voir</button></div><div class="list" id="recent"></div>
+</section>
+<section id="artists" class="page"><div class="section-head"><h2>Artistes</h2><span class="pill">Classement</span></div><input class="search" id="artistSearch" placeholder="Rechercher un artiste…" oninput="renderArtists()"><div class="list" id="artistList" style="margin-top:12px"></div></section>
+<section id="albums" class="page"><div class="section-head"><h2>Albums</h2><span class="pill">Collection</span></div><input class="search" id="albumSearch" placeholder="Rechercher un album…" oninput="renderAlbums()"><div class="list" id="albumList" style="margin-top:12px"></div></section>
+<section id="tracks" class="page"><div class="section-head"><h2>Morceaux</h2><span class="pill">Bibliothèque</span></div><input class="search" id="trackSearch" placeholder="Rechercher un morceau…" oninput="renderTracks()"><div class="list" id="trackList" style="margin-top:12px"></div></section>
+<section id="favorites" class="page"><div class="section-head"><h2>Favoris</h2><span class="pill">Ta sélection</span></div><div class="tabs"><button class="active" data-fav="tracks">Morceaux</button><button data-fav="artists">Artistes</button><button data-fav="albums">Albums</button></div><div class="list" id="favoriteList" style="margin-top:12px"></div></section>
+<section id="search" class="page"><div class="section-head"><h2>Recherche globale</h2></div><input class="search" id="globalSearch" placeholder="Artiste, album ou chanson…" oninput="renderSearch()"><div id="searchResults" class="list" style="margin-top:12px"></div></section>
+<section id="history" class="page"><div class="section-head"><h2>Historique des scrobbles</h2><button class="btn" onclick="openAdd()">＋ Ajouter</button></div><div class="list" id="historyList"></div></section>
+<section id="detail" class="page"><button class="btn secondary" onclick="go('home')">← Retour</button><div id="detailContent" style="margin-top:14px"></div></section>
+</main>
+<footer>TRASHSTATS V2 · Prototype indépendant · Données stockées sur cet appareil</footer>
+</div>
+
+<div class="modal" id="addModal"><div class="sheet">
+<div style="display:flex;justify-content:space-between;align-items:center"><div><div class="eyebrow">Scrobble manuel</div><h2>Ajouter une écoute</h2></div><button class="btn secondary" onclick="closeAdd()">✕</button></div>
+<p class="small muted">Recherche un titre dans le catalogue de démonstration, puis choisis la date et l'heure de ton écoute.</p>
+<div class="field"><label>Rechercher un morceau ou un artiste</label><input id="addSearch" placeholder="Ex. FE!N, Travis Scott…" oninput="searchCatalog()"></div>
+<div id="catalogResults"></div>
+<div id="selectedTrack" class="field" style="display:none"><label>Morceau sélectionné</label><div class="card" id="selectedLabel"></div></div>
+<div class="field"><label>Date et heure d'écoute</label><input id="playedAt" type="datetime-local"></div>
+<div class="modal-actions"><button class="btn secondary" onclick="closeAdd()">Annuler</button><button class="btn" id="saveScrobble" onclick="saveScrobble()" disabled>Ajouter le scrobble</button></div>
+</div></div>
+<script>
+const catalog=[
+{title:"FE!N",artist:"Travis Scott",album:"UTOPIA"},{title:"MY EYES",artist:"Travis Scott",album:"UTOPIA"},{title:"I KNOW ?",artist:"Travis Scott",album:"UTOPIA"},{title:"SICKO MODE",artist:"Travis Scott",album:"ASTROWORLD"},
+{title:"Magnolia",artist:"Playboi Carti",album:"Playboi Carti"},{title:"Sky",artist:"Playboi Carti",album:"Whole Lotta Red"},{title:"2024",artist:"Playboi Carti",album:"Single"},{title:"R.I.P.",artist:"Playboi Carti",album:"Die Lit"},
+{title:"Praise The Lord (Da Shine)",artist:"A$AP Rocky",album:"TESTING"},{title:"L$D",artist:"A$AP Rocky",album:"AT.LONG.LAST.A$AP"},{title:"Fashion Killa",artist:"A$AP Rocky",album:"LONG.LIVE.A$AP"},
+{title:"Not Like Us",artist:"Kendrick Lamar",album:"Single"},{title:"DNA.",artist:"Kendrick Lamar",album:"DAMN."},{title:"N95",artist:"Kendrick Lamar",album:"Mr. Morale & The Big Steppers"},
+{title:"Stop Breathing",artist:"Playboi Carti",album:"Whole Lotta Red"},{title:"Goosebumps",artist:"Travis Scott",album:"Birds in the Trap Sing McKnight"},
+{title:"After Hours",artist:"The Weeknd",album:"After Hours"},{title:"Blinding Lights",artist:"The Weeknd",album:"After Hours"},
+{title:"Nuketown",artist:"Ski Mask The Slump God",album:"STOKELEY"},{title:"Lucid Dreams",artist:"Juice WRLD",album:"Goodbye & Good Riddance"}
+];
+const $=id=>document.getElementById(id);
+let db=JSON.parse(localStorage.getItem('trashstats_v2')||'null');
+if(!db){db={scrobbles:[
+{...catalog[0],id:1,playedAt:new Date(Date.now()-3600000).toISOString(),manual:false},
+{...catalog[1],id:2,playedAt:new Date(Date.now()-86400000).toISOString(),manual:false},
+{...catalog[4],id:3,playedAt:new Date(Date.now()-172800000).toISOString(),manual:false},
+{...catalog[8],id:4,playedAt:new Date(Date.now()-259200000).toISOString(),manual:false},
+{...catalog[11],id:5,playedAt:new Date(Date.now()-345600000).toISOString(),manual:false},
+{...catalog[5],id:6,playedAt:new Date(Date.now()-432000000).toISOString(),manual:false}
+],favorites:{tracks:[],artists:[],albums:[]}};saveDB()}
+function saveDB(){localStorage.setItem('trashstats_v2',JSON.stringify(db))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function counts(key){let m={};db.scrobbles.forEach(s=>m[s[key]]=(m[s[key]]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function totalTime(){return db.scrobbles.length*3.5}
+function fmtDate(d){return new Date(d).toLocaleString('fr-FR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}
+function row(title,sub,count,kind){return `<div class="item"><div class="cover">${esc(title.slice(0,2).toUpperCase())}</div><div class="item-main"><div class="item-title">${esc(title)}</div><div class="item-sub">${esc(sub)}</div></div>${count!==undefined?`<div class="count">${count} éc.</div>`:''}</div>`}
+function renderHome(){
+$('stats').innerHTML=[['SCROBBLES',db.scrobbles.length,'accent-red'],['ARTISTES',counts('artist').length,'accent-blue'],['ALBUMS',counts('album').length,''],['TEMPS ESTIMÉ',Math.round(totalTime())+' min','']].map(x=>`<div class="stat"><div class="label">${x[0]}</div><div class="value ${x[2]}">${x[1]}</div><div class="small muted">Depuis le début</div></div>`).join('');
+$('topArtists').innerHTML=counts('artist').slice(0,5).map(([a,n])=>row(a,'Artiste',n)).join('')||'<div class="empty">Aucune écoute pour le moment.</div>';
+$('recent').innerHTML=[...db.scrobbles].sort((a,b)=>new Date(b.playedAt)-new Date(a.playedAt)).slice(0,4).map(s=>row(s.title,s.artist+' · '+fmtDate(s.playedAt))).join('');
+}
+function renderArtists(){let q=($('artistSearch')?.value||'').toLowerCase();$('artistList').innerHTML=counts('artist').filter(x=>x[0].toLowerCase().includes(q)).map(([a,n])=>`<div class="item" onclick="showDetail('artist','${encodeURIComponent(a)}')"><div class="cover">♪</div><div class="item-main"><div class="item-title">${esc(a)}</div><div class="item-sub">Voir les statistiques</div></div><div class="count">${n} éc.</div><button class="btn secondary" onclick="event.stopPropagation();toggleFav('artists','${esc(a)}')">♡</button></div>`).join('')||'<div class="empty">Aucun artiste trouvé.</div>'}
+function renderAlbums(){let q=($('albumSearch')?.value||'').toLowerCase();let arr=counts('album').filter(x=>x[0].toLowerCase().includes(q));$('albumList').innerHTML=arr.map(([a,n])=>{let s=db.scrobbles.find(x=>x.album===a);return `<div class="item" onclick="showDetail('album','${encodeURIComponent(a)}')"><div class="cover">▣</div><div class="item-main"><div class="item-title">${esc(a)}</div><div class="item-sub">${esc(s.artist)}</div></div><div class="count">${n} éc.</div><button class="btn secondary" onclick="event.stopPropagation();toggleFav('albums','${esc(a)}')">♡</button></div>`}).join('')||'<div class="empty">Aucun album trouvé.</div>'}
+function renderTracks(){let q=($('trackSearch')?.value||'').toLowerCase();let arr=counts('title').filter(x=>x[0].toLowerCase().includes(q));$('trackList').innerHTML=arr.map(([t,n])=>{let s=db.scrobbles.find(x=>x.title===t);return `<div class="item" onclick="showDetail('track','${encodeURIComponent(t)}')"><div class="cover">♫</div><div class="item-main"><div class="item-title">${esc(t)}</div><div class="item-sub">${esc(s.artist)} · ${esc(s.album)}</div></div><div class="count">${n} éc.</div><button class="btn secondary" onclick="event.stopPropagation();toggleFav('tracks','${esc(t)}')">♡</button></div>`}).join('')||'<div class="empty">Aucun morceau trouvé.</div>'}
+let favType='tracks';function renderFav(){document.querySelectorAll('[data-fav]').forEach(b=>b.classList.toggle('active',b.dataset.fav===favType));let vals=db.favorites[favType]||[];$('favoriteList').innerHTML=vals.map(v=>row(v,favType==='tracks'?'Morceau favori':favType==='artists'?'Artiste favori':'Album favori')).join('')||'<div class="empty">Tes favoris apparaîtront ici. Utilise ♡ à côté d’un titre, artiste ou album.</div>'}
+function toggleFav(type,val){let a=db.favorites[type];a.includes(val)?db.favorites[type]=a.filter(x=>x!==val):a.push(val);saveDB();renderAll()}
+function renderSearch(){let q=($('globalSearch').value||'').toLowerCase();if(!q){$('searchResults').innerHTML='<div class="empty">Recherche parmi tes écoutes enregistrées.</div>';return}let found=catalog.filter(x=>(x.title+' '+x.artist+' '+x.album).toLowerCase().includes(q));$('searchResults').innerHTML=found.slice(0,20).map(s=>`<div class="item"><div class="cover">♫</div><div class="item-main"><div class="item-title">${esc(s.title)}</div><div class="item-sub">${esc(s.artist)} · ${esc(s.album)}</div></div><button class="btn secondary" onclick="quickAdd('${encodeURIComponent(s.title)}')">＋</button></div>`).join('')||'<div class="empty">Aucun résultat dans le catalogue de démonstration.</div>'}
+function renderHistory(){$('historyList').innerHTML=[...db.scrobbles].sort((a,b)=>new Date(b.playedAt)-new Date(a.playedAt)).map(s=>`<div class="item"><div class="cover">♫</div><div class="item-main"><div class="item-title">${esc(s.title)}</div><div class="item-sub">${esc(s.artist)} · ${fmtDate(s.playedAt)} ${s.manual?'<span class="pill">Manuel</span>':''}</div></div><button class="btn secondary" onclick="editScrobble(${s.id})">✎</button><button class="btn danger" onclick="deleteScrobble(${s.id})">×</button></div>`).join('')||'<div class="empty">Ton historique est vide.</div>'}
+function showDetail(type,encoded){let val=decodeURIComponent(encoded),key=type==='artist'?'artist':type==='album'?'album':'title',arr=db.scrobbles.filter(s=>s[key]===val);$('detailContent').innerHTML=`<div class="hero"><div class="eyebrow">${type==='artist'?'ARTISTE':type==='album'?'ALBUM':'MORCEAU'}</div><h1>${esc(val)}</h1><p>${arr.length} scrobble(s) dans ton historique.</p></div><div class="stats"><div class="stat"><div class="label">ÉCOUTES</div><div class="value accent-red">${arr.length}</div></div><div class="stat"><div class="label">TEMPS ESTIMÉ</div><div class="value">${Math.round(arr.length*3.5)} min</div></div></div><div class="section-head"><h2>Historique</h2></div><div class="list">${arr.sort((a,b)=>new Date(b.playedAt)-new Date(a.playedAt)).map(s=>row(s.title,s.artist+' · '+fmtDate(s.playedAt))).join('')}</div><div class="actions" style="margin-top:15px"><button class="btn secondary" onclick="toggleFav('${type==='artist'?'artists':type==='album'?'albums':'tracks'}','${esc(val)}')">♡ Ajouter / retirer des favoris</button></div>`;go('detail')}
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='history')renderHistory();if(page==='search')renderSearch();window.scrollTo(0,0)}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{favType=b.dataset.fav;renderFav()});
+let chosen=null,editing=null;
+function openAdd(track=null){chosen=track;editing=null;$('addSearch').value='';$('playedAt').value=new Date().toISOString().slice(0,16);$('catalogResults').innerHTML='';$('selectedTrack').style.display='none';$('saveScrobble').disabled=true;$('saveScrobble').textContent='Ajouter le scrobble';$('addModal').classList.add('open');if(track){chosen=track;$('selectedTrack').style.display='block';$('selectedLabel').textContent=track.title+' — '+track.artist+' · '+track.album;$('saveScrobble').disabled=false}}
+function closeAdd(){$('addModal').classList.remove('open')}
+function searchCatalog(){let q=$('addSearch').value.toLowerCase().trim();let matches=q?catalog.filter(s=>(s.title+' '+s.artist+' '+s.album).toLowerCase().includes(q)).slice(0,8):[];$('catalogResults').innerHTML=matches.map(s=>`<div class="result"><div><b>${esc(s.title)}</b><div class="small muted">${esc(s.artist)} · ${esc(s.album)}</div></div><button onclick="chooseTrack('${encodeURIComponent(s.title)}')">Choisir</button></div>`).join('')|| (q?'<div class="small muted">Aucun résultat dans le catalogue de démonstration.</div>':'')}
+function chooseTrack(encoded){let title=decodeURIComponent(encoded);chosen=catalog.find(s=>s.title===title);$('selectedTrack').style.display='block';$('selectedLabel').textContent=chosen.title+' — '+chosen.artist+' · '+chosen.album;$('saveScrobble').disabled=false}
+function saveScrobble(){if(!chosen)return;let date=new Date($('playedAt').value);if(isNaN(date.getTime()))return alert('Choisis une date et une heure valides.');if(editing){let s=db.scrobbles.find(x=>x.id===editing);Object.assign(s,chosen,{playedAt:date.toISOString(),manual:true})}else db.scrobbles.push({...chosen,id:Date.now(),playedAt:date.toISOString(),manual:true});saveDB();closeAdd();renderAll();if($('history').classList.contains('active'))renderHistory()}
+function quickAdd(encoded){let t=decodeURIComponent(encoded),s=catalog.find(x=>x.title===t);openAdd(s)}
+function editScrobble(id){let s=db.scrobbles.find(x=>x.id===id);if(!s)return;editing=id;chosen={title:s.title,artist:s.artist,album:s.album};$('addSearch').value=s.title;$('playedAt').value=new Date(s.playedAt).toISOString().slice(0,16);$('selectedTrack').style.display='block';$('selectedLabel').textContent=s.title+' — '+s.artist+' · '+s.album;$('saveScrobble').disabled=false;$('saveScrobble').textContent='Enregistrer les modifications';$('catalogResults').innerHTML='';$('addModal').classList.add('open')}
+function deleteScrobble(id){if(!confirm('Supprimer ce scrobble ?'))return;db.scrobbles=db.scrobbles.filter(s=>s.id!==id);saveDB();renderAll();renderHistory()}
+function renderAll(){renderHome();renderArtists();renderAlbums();renderTracks();renderFav();renderHistory()}
+renderAll();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
